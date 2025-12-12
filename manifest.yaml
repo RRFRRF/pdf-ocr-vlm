@@ -1,0 +1,35 @@
+version: 1.0.0
+type: plugin
+author: rrfrrf
+name: pdf-ocr
+label:
+  en_US: PDF OCR
+  ja_JP: PDF OCR
+  zh_Hans: PDF OCR
+  pt_BR: PDF OCR
+description:
+  en_US: Convert PDF pages to images and perform OCR using VLM model. Cloud/Docker compatible.
+  ja_JP: PDFページを画像に変換し、VLMモデルでOCRを実行します。Cloud/Docker対応。
+  zh_Hans: 将 PDF 页面转换为图像并使用 VLM 模型进行 OCR 识别。支持 Cloud/Docker。
+  pt_BR: Converte páginas PDF em imagens e realiza OCR usando modelo VLM. Compatível com Cloud/Docker.
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/pdf-ocr.yaml
+meta:
+  version: 1.0.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2025-12-11T13:00:00.000000000+08:00
+privacy: PRIVACY.md
+verified: false

@@ -1,0 +1,129 @@
+identity:
+  name: "pdf-ocr"
+  author: "rrfrrf"
+  label:
+    en_US: PDF OCR
+    ja_JP: PDF OCR
+    zh_Hans: PDF OCR
+    pt_BR: PDF OCR
+description:
+  human:
+    en_US: "Convert PDF pages to images and perform OCR using VLM model. Extract text content from scanned PDFs."
+    ja_JP: "PDFページを画像に変換し、VLMモデルでOCRを実行します。スキャンされたPDFからテキストを抽出します。"
+    zh_Hans: "将 PDF 页面转换为图像并使用 VLM 模型进行 OCR 识别。从扫描的 PDF 中提取文本内容。"
+    pt_BR: "Converte páginas PDF em imagens e realiza OCR usando modelo VLM. Extrai conteúdo de texto de PDFs digitalizados."
+  llm: "A tool that converts PDF files to images and performs OCR using VLM model. Takes PDF files and extracts text content from each page."
+parameters:
+  - name: pdf_files
+    type: files
+    required: true
+    label:
+      en_US: "PDF Files"
+      ja_JP: "PDFファイル"
+      zh_Hans: "PDF文件"
+      pt_BR: "Arquivos PDF"
+    human_description:
+      en_US: "Select one or more PDF files to perform OCR"
+      ja_JP: "OCRを実行するPDFファイルを1つまたは複数選択してください"
+      zh_Hans: "选择要进行 OCR 识别的一个或多个 PDF 文件"
+      pt_BR: "Selecione um ou mais arquivos PDF para realizar OCR"
+    llm_description: "Array of PDF files to perform OCR. Each page of each PDF will be converted to image and processed by VLM."
+    form: llm
+  - name: api_key
+    type: secret-input
+    required: true
+    label:
+      en_US: "API Key"
+      ja_JP: "API キー"
+      zh_Hans: "API 密钥"
+      pt_BR: "Chave API"
+    human_description:
+      en_US: "API key for the VLM service"
+      ja_JP: "VLMサービスのAPIキー"
+      zh_Hans: "VLM 服务的 API 密钥"
+      pt_BR: "Chave API para o serviço VLM"
+    llm_description: "API key for authenticating with the VLM service"
+    form: form
+  - name: base_url
+    type: string
+    required: false
+    default: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    label:
+      en_US: "API Base URL"
+      ja_JP: "API ベース URL"
+      zh_Hans: "API 基础 URL"
+      pt_BR: "URL Base da API"
+    human_description:
+      en_US: "Base URL of the VLM API service (default: Aliyun DashScope)"
+      ja_JP: "VLM APIサービスのベースURL（デフォルト：Aliyun DashScope）"
+      zh_Hans: "VLM API 服务的基础 URL（默认：阿里云 DashScope）"
+      pt_BR: "URL base do serviço API VLM (padrão: Aliyun DashScope)"
+    llm_description: "Base URL of the VLM API service"
+    form: form
+  - name: model_name
+    type: string
+    required: false
+    default: "qwen3-vl-plus"
+    label:
+      en_US: "Model Name"
+      ja_JP: "モデル名"
+      zh_Hans: "模型名称"
+      pt_BR: "Nome do Modelo"
+    human_description:
+      en_US: "Name of the VLM model to use (default: qwen-vl-plus)"
+      ja_JP: "使用するVLMモデルの名前（デフォルト：qwen-vl-plus）"
+      zh_Hans: "要使用的 VLM 模型名称（默认：qwen-vl-plus）"
+      pt_BR: "Nome do modelo VLM a usar (padrão: qwen-vl-plus)"
+    llm_description: "Name of the VLM model to use for OCR"
+    form: form
+  - name: prompt
+    type: string
+    required: false
+    default: "请按阅读顺序从此图像中提取所有文本内容。保持原始格式和结构。"
+    label:
+      en_US: "OCR Prompt"
+      ja_JP: "OCR プロンプト"
+      zh_Hans: "OCR 提示词"
+      pt_BR: "Prompt OCR"
+    human_description:
+      en_US: "Prompt to guide the VLM model for OCR extraction"
+      ja_JP: "OCR抽出のためにVLMモデルをガイドするプロンプト"
+      zh_Hans: "用于指导 VLM 模型进行 OCR 提取的提示词"
+      pt_BR: "Prompt para guiar o modelo VLM na extração OCR"
+    llm_description: "Prompt to guide the VLM model for OCR extraction"
+    form: form
+  - name: dpi
+    type: number
+    required: false
+    default: 150
+    label:
+      en_US: "Resolution (DPI)"
+      ja_JP: "解像度 (DPI)"
+      zh_Hans: "分辨率 (DPI)"
+      pt_BR: "Resolução (DPI)"
+    human_description:
+      en_US: "Image resolution in DPI. Higher values produce better OCR quality but slower processing."
+      ja_JP: "DPIでの画像解像度。高い値ほどOCR品質が良くなりますが処理が遅くなります。"
+      zh_Hans: "图像分辨率（DPI）。数值越高 OCR 质量越好，但处理速度越慢。"
+      pt_BR: "Resolução da imagem em DPI. Valores maiores produzem melhor qualidade OCR mas processamento mais lento."
+    llm_description: "Resolution for converting PDF pages to images. Default is 150 DPI."
+    form: form
+  - name: context_page_num
+    type: number
+    required: false
+    default: 2
+    label:
+      en_US: "Context Pages"
+      ja_JP: "コンテキストページ数"
+      zh_Hans: "上下文页数"
+      pt_BR: "Páginas de Contexto"
+    human_description:
+      en_US: "Number of previous pages to use as context for OCR. Default: 2"
+      ja_JP: "OCRのコンテキストとして使用する前のページ数。デフォルト：2"
+      zh_Hans: "用作 OCR 上下文的前置页面数量。默认值：2"
+      pt_BR: "Número de páginas anteriores a usar como contexto para OCR. Padrão: 2"
+    llm_description: "Number of previous pages to use as context for OCR. Default is 2."
+    form: form
+extra:
+  python:
+    source: tools/pdf-ocr.py
